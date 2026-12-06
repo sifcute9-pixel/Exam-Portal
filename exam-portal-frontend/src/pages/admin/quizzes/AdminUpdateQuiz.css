@@ -1,0 +1,123 @@
+
+@import "./AdminAddQuiz.css";
+
+.admin-quiz-loading,
+.admin-quiz-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 250px;
+  padding: 30px;
+  border: 1px solid var(--dash-border);
+  border-radius: 14px;
+  background: var(--dash-card);
+  text-align: center;
+}
+
+.admin-quiz-loading {
+  flex-direction: row;
+  gap: 12px;
+  color: var(--dash-muted);
+  font-size: 12px;
+}
+
+.admin-quiz-loading-spinner {
+  width: 23px;
+  height: 23px;
+  border: 3px solid var(--dash-border);
+  border-top-color: var(--dash-purple);
+  border-radius: 50%;
+  animation: adminQuizSpin 0.8s linear infinite;
+}
+
+@keyframes adminQuizSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.admin-quiz-not-found-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 13px;
+  border-radius: 14px;
+  background: rgba(129, 114, 245, 0.14);
+  color: var(--dash-purple);
+  font-size: 21px;
+}
+
+.admin-quiz-not-found h3 {
+  margin: 0;
+  color: var(--dash-text);
+  font-size: 16px;
+}
+
+.admin-quiz-not-found p {
+  margin: 8px 0 18px;
+  color: var(--dash-muted);
+  font-size: 12px;
+}
+
+.admin-quiz-not-found .admin-quiz-submit-button {
+  min-height: 38px;
+}
+
+.admin-quiz-existing-distribution {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-quiz-existing-item {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 15px;
+  border: 1px solid var(--dash-border);
+  border-radius: 10px;
+  background: var(--dash-bg);
+}
+
+.admin-quiz-existing-item span {
+  color: var(--dash-muted);
+  font-size: 11px;
+}
+
+.admin-quiz-existing-item strong {
+  color: var(--dash-text);
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.admin-quiz-existing-item.easy {
+  border-top: 3px solid #22c55e;
+}
+
+.admin-quiz-existing-item.medium {
+  border-top: 3px solid #f59e0b;
+}
+
+.admin-quiz-existing-item.hard {
+  border-top: 3px solid #ef4444;
+}
+
+.admin-quiz-existing-item.total {
+  border-top: 3px solid var(--dash-purple);
+}
+
+.admin-quiz-readonly-note {
+  margin: 13px 0 0;
+  color: var(--dash-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  .admin-quiz-existing-distribution {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

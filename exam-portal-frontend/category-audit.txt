@@ -1,0 +1,384 @@
+﻿
+src\actions\categoriesActions.js:4:export const addCategory = async 
+(dispatch, category, token) => {
+src\actions\categoriesActions.js:5:  dispatch({ type: 
+categoriesConstants.ADD_CATEGORY_REQUEST });
+src\actions\categoriesActions.js:6:  const { data, isAdded, error } = await 
+categoriesServices.addCategory(
+src\actions\categoriesActions.js:7:    category,
+src\actions\categoriesActions.js:12:      type: 
+categoriesConstants.ADD_CATEGORY_SUCCESS,
+src\actions\categoriesActions.js:17:      type: 
+categoriesConstants.ADD_CATEGORY_FAILURE,
+src\actions\categoriesActions.js:23:export const fetchCategories = async 
+(dispatch, token) => {
+src\actions\categoriesActions.js:25:  const data = await 
+categoriesServices.fetchCategories(token);
+src\actions\categoriesActions.js:39:export const updateCategory = async 
+(dispatch, category, token) => {
+src\actions\categoriesActions.js:40:  dispatch({ type: 
+categoriesConstants.UPDATE_CATEGORY_REQUEST });
+src\actions\categoriesActions.js:41:  const { data, isUpdated, error } = 
+await categoriesServices.updateCategory(
+src\actions\categoriesActions.js:42:    category,
+src\actions\categoriesActions.js:47:      type: 
+categoriesConstants.UPDATE_CATEGORY_SUCCESS,
+src\actions\categoriesActions.js:52:      type: 
+categoriesConstants.UPDATE_CATEGORY_FAILURE,
+src\actions\categoriesActions.js:58:export const deleteCategory = async 
+(dispatch, catId, token) => {
+src\actions\categoriesActions.js:59:  dispatch({ type: 
+categoriesConstants.DELETE_CATEGORY_REQUEST });
+src\actions\categoriesActions.js:60:  const { isDeleted, error } = await 
+categoriesServices.deleteCategory(
+src\actions\categoriesActions.js:61:    catId,
+src\actions\categoriesActions.js:66:      type: 
+categoriesConstants.DELETE_CATEGORY_SUCCESS,
+src\actions\categoriesActions.js:67:      payload: catId,
+src\actions\categoriesActions.js:71:      type: 
+categoriesConstants.DELETE_CATEGORY_FAILURE,
+src\actions\quizzesActions.js:4:export const fetchQuizzes = async 
+(dispatch, token, catId = null) => {
+src\actions\quizzesActions.js:6:  const data = await 
+quizzesServices.fetchQuizzes(token, catId);
+src\components\Sidebar.js:23:      path: "/adminAddCategory",
+src\components\Sidebar.js:24:      name: "Add Category",
+src\components\SidebarUser.js:7:import { fetchCategories } from 
+"../actions/categoriesActions";
+src\components\SidebarUser.js:11:  const categoriesReducer = 
+useSelector((state) => state.categoriesReducer);
+src\components\SidebarUser.js:12:  const [categories, setCategories] = 
+useState(categoriesReducer.categories);
+src\components\SidebarUser.js:38:    fetchCategories(dispatch, 
+token).then((data) => {
+src\components\SidebarUser.js:44:          path: 
+`/quiz/cat${c.title}?catId=${c.catId}`,
+src\constants\categoriesConstants.js:5:export const ADD_CATEGORY_REQUEST = 
+"ADD_CATEGORY_REQUEST";
+src\constants\categoriesConstants.js:6:export const ADD_CATEGORY_SUCCESS = 
+"ADD_CATEGORY_SUCCESS";
+src\constants\categoriesConstants.js:7:export const ADD_CATEGORY_FAILURE = 
+"ADD_CATEGORY_FAILURE";
+src\constants\categoriesConstants.js:9:export const DELETE_CATEGORY_REQUEST 
+= "DELETE_CATEGORY_REQUEST";
+src\constants\categoriesConstants.js:10:export const 
+DELETE_CATEGORY_SUCCESS = "DELETE_CATEGORY_SUCCESS";
+src\constants\categoriesConstants.js:11:export const 
+DELETE_CATEGORY_FAILURE = "DELETE_CATEGORY_FAILURE";
+src\constants\categoriesConstants.js:13:export const 
+UPDATE_CATEGORY_REQUEST = "UPDATE_CATEGORY_REQUEST";
+src\constants\categoriesConstants.js:14:export const 
+UPDATE_CATEGORY_SUCCESS = "UPDATE_CATEGORY_SUCCESS";
+src\constants\categoriesConstants.js:15:export const 
+UPDATE_CATEGORY_FAILURE = "UPDATE_CATEGORY_FAILURE";
+src\pages\admin\categories\AdminAddCategoryPage.js:2:import 
+"./AdminAddCategoryPage.css";
+src\pages\admin\categories\AdminAddCategoryPage.js:9:  addCategory,
+src\pages\admin\categories\AdminAddCategoryPage.js:10:  fetchCategories,
+src\pages\admin\categories\AdminAddCategoryPage.js:15:const 
+AdminAddCategoryPage = () => {
+src\pages\admin\categories\AdminAddCategoryPage.js:25:    const category = 
+{ title: title, description: description };
+src\pages\admin\categories\AdminAddCategoryPage.js:26:    
+addCategory(dispatch, category, token).then((data) => {
+src\pages\admin\categories\AdminAddCategoryPage.js:27:      if (data.type 
+=== categoriesConstants.ADD_CATEGORY_SUCCESS) {
+src\pages\admin\categories\AdminAddCategoryPage.js:28:        
+swal("Category Added!", `${title} succesfully added`, "success");
+src\pages\admin\categories\AdminAddCategoryPage.js:30:        
+swal("Category Not Added!", `${title} not added`, "error");
+src\pages\admin\categories\AdminAddCategoryPage.js:37:    <div 
+className="adminAddCategoryPage__container">
+src\pages\admin\categories\AdminAddCategoryPage.js:38:      <div 
+className="adminAddCategoryPage__sidebar">
+src\pages\admin\categories\AdminAddCategoryPage.js:41:      <div 
+className="adminAddCategoryPage__content">
+src\pages\admin\categories\AdminAddCategoryPage.js:43:          <h2>Add 
+Category</h2>
+src\pages\admin\categories\AdminAddCategoryPage.js:49:                
+placeholder="Enter Category Title"
+src\pages\admin\categories\AdminAddCategoryPage.js:64:                
+placeholder="Enter Category Description"
+src\pages\admin\categories\AdminAddCategoryPage.js:73:              
+className="my-3 adminAddCategoryPage__content--button"
+src\pages\admin\categories\AdminAddCategoryPage.js:86:export default 
+AdminAddCategoryPage;
+src\pages\admin\categories\AdminCategoriesPage.js:11:  deleteCategory,
+src\pages\admin\categories\AdminCategoriesPage.js:12:  fetchCategories,
+src\pages\admin\categories\AdminCategoriesPage.js:21:  const 
+categoriesReducer = useSelector((state) => state.categoriesReducer);
+src\pages\admin\categories\AdminCategoriesPage.js:22:  const [categories, 
+setCategories] = useState(categoriesReducer.categories);
+src\pages\admin\categories\AdminCategoriesPage.js:24:  const 
+categoryClickHandler = (catId) => {
+src\pages\admin\categories\AdminCategoriesPage.js:25:    
+navigate(`/adminQuizzes/?catId=${catId}`);
+src\pages\admin\categories\AdminCategoriesPage.js:28:  const 
+addNewCategoryHandler = () => {
+src\pages\admin\categories\AdminCategoriesPage.js:29:    
+navigate("/adminAddCategory");
+src\pages\admin\categories\AdminCategoriesPage.js:32:  const 
+updateCategoryHandler = (event, category) => {
+src\pages\admin\categories\AdminCategoriesPage.js:34:    
+navigate(`/adminUpdateCategory/${category.catId}/`);
+src\pages\admin\categories\AdminCategoriesPage.js:37:  const 
+deleteCategoryHandler = (event, category) => {
+src\pages\admin\categories\AdminCategoriesPage.js:41:      text: "Once 
+deleted, you will not be able to recover this category!",
+src\pages\admin\categories\AdminCategoriesPage.js:47:        
+deleteCategory(dispatch, category.catId, token).then((data) => {
+src\pages\admin\categories\AdminCategoriesPage.js:48:          if 
+(data.type === categoriesConstants.DELETE_CATEGORY_SUCCESS) {
+src\pages\admin\categories\AdminCategoriesPage.js:50:              
+"Category Deleted!",
+src\pages\admin\categories\AdminCategoriesPage.js:51:              
+`${category.title} succesfully deleted`,
+src\pages\admin\categories\AdminCategoriesPage.js:56:              
+"Category Not Deleted!",
+src\pages\admin\categories\AdminCategoriesPage.js:57:              
+`${category.title} not deleted`,
+src\pages\admin\categories\AdminCategoriesPage.js:63:        
+swal(`${category.title} is safe`);
+src\pages\admin\categories\AdminCategoriesPage.js:74:      
+fetchCategories(dispatch, token).then((data) => {
+src\pages\admin\categories\AdminCategoriesPage.js:102:                    
+onClick={() => categoryClickHandler(cat.catId)}
+src\pages\admin\categories\AdminCategoriesPage.js:117:                      
+  onClick={(event) => updateCategoryHandler(event, cat)}
+src\pages\admin\categories\AdminCategoriesPage.js:128:                      
+  onClick={(event) => deleteCategoryHandler(event, cat)}
+src\pages\admin\categories\AdminCategoriesPage.js:149:          
+onClick={addNewCategoryHandler}
+src\pages\admin\categories\AdminCategoriesPage.js:151:          Add Category
+src\pages\admin\categories\AdminUpdateCategoryPage.js:2:import 
+"./AdminUpdateCategoryPage.css";
+src\pages\admin\categories\AdminUpdateCategoryPage.js:10:import { 
+updateCategory } from "../../../actions/categoriesActions";
+src\pages\admin\categories\AdminUpdateCategoryPage.js:13:const 
+AdminUpdateCategoryPage = () => {
+src\pages\admin\categories\AdminUpdateCategoryPage.js:17:  const catId = 
+params.catId;
+src\pages\admin\categories\AdminUpdateCategoryPage.js:19:  const 
+oldCategory = useSelector((state) =>
+src\pages\admin\categories\AdminUpdateCategoryPage.js:20:    
+state.categoriesReducer.categories.filter((cat) => cat.catId == catId)
+src\pages\admin\categories\AdminUpdateCategoryPage.js:22:  const [title, 
+setTitle] = useState(oldCategory ? oldCategory.title : "");
+src\pages\admin\categories\AdminUpdateCategoryPage.js:24:    oldCategory ? 
+oldCategory.description : ""
+src\pages\admin\categories\AdminUpdateCategoryPage.js:30:    const category 
+= { catId: catId, title: title, description: description };
+src\pages\admin\categories\AdminUpdateCategoryPage.js:31:    
+updateCategory(dispatch, category, token).then((data) => {
+src\pages\admin\categories\AdminUpdateCategoryPage.js:32:      if 
+(data.type === categoriesConstants.UPDATE_CATEGORY_SUCCESS) {
+src\pages\admin\categories\AdminUpdateCategoryPage.js:33:        
+swal("Category Updated!", `${title} succesfully updated`, "success");
+src\pages\admin\categories\AdminUpdateCategoryPage.js:35:        
+swal("Category Not Updated!", `${title} not updated`, "error");
+src\pages\admin\categories\AdminUpdateCategoryPage.js:42:    <div 
+className="adminUpdateCategoryPage__container">
+src\pages\admin\categories\AdminUpdateCategoryPage.js:43:      <div 
+className="adminUpdateCategoryPage__sidebar">
+src\pages\admin\categories\AdminUpdateCategoryPage.js:46:      <div 
+className="adminUpdateCategoryPage__content">
+src\pages\admin\categories\AdminUpdateCategoryPage.js:48:          
+<h2>Update Category</h2>
+src\pages\admin\categories\AdminUpdateCategoryPage.js:54:                
+placeholder="Enter Category Title"
+src\pages\admin\categories\AdminUpdateCategoryPage.js:69:                
+placeholder="Enter Category Description"
+src\pages\admin\categories\AdminUpdateCategoryPage.js:78:              
+className="my-3 adminUpdateCategoryPage__content--button"
+src\pages\admin\categories\AdminUpdateCategoryPage.js:91:export default 
+AdminUpdateCategoryPage;
+src\pages\admin\questions\AdminAddQuestionsPage.js:161:                    
+<option key={index} value={cat.catId}>
+src\pages\admin\questions\AdminUpdateQuestionPage.js:192:                   
+ <option key={index} value={cat.catId}>
+src\pages\admin\quizzes\AdminAddQuiz.js:12:import { fetchCategories } from 
+"../../../actions/categoriesActions";
+src\pages\admin\quizzes\AdminAddQuiz.js:27:  const [selectedCategoryId, 
+setSelectedCategoryId] = useState(null);
+src\pages\admin\quizzes\AdminAddQuiz.js:29:  const categoriesReducer = 
+useSelector((state) => state.categoriesReducer);
+src\pages\admin\quizzes\AdminAddQuiz.js:30:  const [categories, 
+setCategories] = useState(categoriesReducer.categories);
+src\pages\admin\quizzes\AdminAddQuiz.js:39:  const onSelectCategoryHandler 
+= (e) => {
+src\pages\admin\quizzes\AdminAddQuiz.js:40:    
+setSelectedCategoryId(e.target.value);
+src\pages\admin\quizzes\AdminAddQuiz.js:85:    if (selectedCategoryId !== 
+null && selectedCategoryId !== "n/a") {
+src\pages\admin\quizzes\AdminAddQuiz.js:86:      const selectedCategory = 
+categories.find(
+src\pages\admin\quizzes\AdminAddQuiz.js:87:        (cat) => cat.catId == 
+selectedCategoryId
+src\pages\admin\quizzes\AdminAddQuiz.js:90:      if (!selectedCategory) {
+src\pages\admin\quizzes\AdminAddQuiz.js:91:        swal("Invalid Category", 
+"Please select a valid category", "error");
+src\pages\admin\quizzes\AdminAddQuiz.js:104:        category: {
+src\pages\admin\quizzes\AdminAddQuiz.js:105:          catId: 
+selectedCategory.catId,
+src\pages\admin\quizzes\AdminAddQuiz.js:106:          title: 
+selectedCategory.title,
+src\pages\admin\quizzes\AdminAddQuiz.js:107:          description: 
+selectedCategory.description,
+src\pages\admin\quizzes\AdminAddQuiz.js:119:      swal("Invalid Category", 
+"Select a valid category!", "error");
+src\pages\admin\quizzes\AdminAddQuiz.js:129:      fetchCategories(dispatch, 
+token).then((data) => {
+src\pages\admin\quizzes\AdminAddQuiz.js:241:              <label 
+htmlFor="category-select">Choose a Category:</label>
+src\pages\admin\quizzes\AdminAddQuiz.js:243:                
+aria-label="Choose Category"
+src\pages\admin\quizzes\AdminAddQuiz.js:244:                
+id="category-select"
+src\pages\admin\quizzes\AdminAddQuiz.js:245:                
+value={selectedCategoryId ?? "n/a"}
+src\pages\admin\quizzes\AdminAddQuiz.js:246:                
+onChange={onSelectCategoryHandler}
+src\pages\admin\quizzes\AdminAddQuiz.js:248:                <option 
+value="n/a">Choose Category</option>
+src\pages\admin\quizzes\AdminAddQuiz.js:251:                    <option 
+key={cat.catId} value={cat.catId}>
+src\pages\admin\quizzes\AdminQuizzesPage.js:17:  const catId = 
+urlParams.get("catId");
+src\pages\admin\quizzes\AdminQuizzesPage.js:88:              if ((catId && 
+quiz.category.catId == catId) || (catId == null))
+src\pages\admin\quizzes\AdminQuizzesPage.js:97:                        <p 
+style={{ color: "grey" }}>{quiz.category.title}</p>
+src\pages\admin\quizzes\AdminUpdateQuiz.js:10:import { fetchCategories } 
+from "../../../actions/categoriesActions";
+src\pages\admin\quizzes\AdminUpdateQuiz.js:34:  const [selectedCategoryId, 
+setSelectedCategoryId] = useState(null);
+src\pages\admin\quizzes\AdminUpdateQuiz.js:36:  const categoriesReducer = 
+useSelector((state) => state.categoriesReducer);
+src\pages\admin\quizzes\AdminUpdateQuiz.js:37:  const [categories, 
+setCategories] = useState(categoriesReducer.categories);
+src\pages\admin\quizzes\AdminUpdateQuiz.js:43:  const 
+onSelectCategoryHandler = (e) => {
+src\pages\admin\quizzes\AdminUpdateQuiz.js:44:    
+setSelectedCategoryId(e.target.value);
+src\pages\admin\quizzes\AdminUpdateQuiz.js:64:    if (selectedCategoryId 
+!== null && selectedCategoryId !== "n/a") {
+src\pages\admin\quizzes\AdminUpdateQuiz.js:65:      const selectedCategory 
+= categories.find(
+src\pages\admin\quizzes\AdminUpdateQuiz.js:66:        (cat) => cat.catId == 
+selectedCategoryId
+src\pages\admin\quizzes\AdminUpdateQuiz.js:69:      if (!selectedCategory) {
+src\pages\admin\quizzes\AdminUpdateQuiz.js:70:        swal("Invalid 
+Category", "Please select a valid category", "error");
+src\pages\admin\quizzes\AdminUpdateQuiz.js:80:        category: {
+src\pages\admin\quizzes\AdminUpdateQuiz.js:81:          catId: 
+selectedCategory.catId,
+src\pages\admin\quizzes\AdminUpdateQuiz.js:82:          title: 
+selectedCategory.title,
+src\pages\admin\quizzes\AdminUpdateQuiz.js:83:          description: 
+selectedCategory.description,
+src\pages\admin\quizzes\AdminUpdateQuiz.js:96:      swal("Invalid 
+Category", "Select a valid category!", "error");
+src\pages\admin\quizzes\AdminUpdateQuiz.js:106:      
+fetchCategories(dispatch, token).then((data) => {
+src\pages\admin\quizzes\AdminUpdateQuiz.js:198:              <label 
+htmlFor="category-select">Choose a Category:</label>
+src\pages\admin\quizzes\AdminUpdateQuiz.js:200:                
+aria-label="Choose Category"
+src\pages\admin\quizzes\AdminUpdateQuiz.js:201:                
+id="category-select"
+src\pages\admin\quizzes\AdminUpdateQuiz.js:202:                
+onChange={onSelectCategoryHandler}
+src\pages\admin\quizzes\AdminUpdateQuiz.js:204:                <option 
+value="n/a">Choose Category</option>
+src\pages\admin\quizzes\AdminUpdateQuiz.js:207:                    <option 
+key={index} value={cat.catId}>
+src\pages\admin\AdminQuizResultPage.js:102:                    
+{result.quiz?.category?.title || "N/A"}
+src\pages\users\UserQuizResultPage.js:113:                    
+{result.quiz?.category?.title || "N/A"}
+src\pages\users\UserQuizzesPage.js:13:  const catId = 
+urlParams.get("catId");
+src\pages\users\UserQuizzesPage.js:41:              if ((catId && catId == 
+q.category.catId) || catId == null)
+src\pages\users\UserQuizzesPage.js:69:                          
+{q.category.title}
+src\reducers\categoriesReducer.js:12:export const categoriesReducer = 
+(state = categoriesInitialState, action) => {
+src\reducers\categoriesReducer.js:34:    case 
+categoriesConstants.ADD_CATEGORY_REQUEST:
+src\reducers\categoriesReducer.js:39:    case 
+categoriesConstants.ADD_CATEGORY_SUCCESS:
+src\reducers\categoriesReducer.js:46:    case 
+categoriesConstants.ADD_CATEGORY_FAILURE:
+src\reducers\categoriesReducer.js:53:    case 
+categoriesConstants.DELETE_CATEGORY_REQUEST:
+src\reducers\categoriesReducer.js:59:    case 
+categoriesConstants.DELETE_CATEGORY_SUCCESS:
+src\reducers\categoriesReducer.js:62:        if (temp[i].catId == 
+action.payload) {
+src\reducers\categoriesReducer.js:73:    case 
+categoriesConstants.DELETE_CATEGORY_FAILURE:
+src\reducers\categoriesReducer.js:80:    case 
+categoriesConstants.UPDATE_CATEGORY_REQUEST:
+src\reducers\categoriesReducer.js:86:    case 
+categoriesConstants.UPDATE_CATEGORY_SUCCESS:
+src\reducers\categoriesReducer.js:89:        if (cat.catId == 
+action.payload.catId) {
+src\reducers\categoriesReducer.js:101:    case 
+categoriesConstants.UPDATE_CATEGORY_FAILURE:
+src\reducers\categoriesReducer.js:113:const addcategoryInitialState = {
+src\services\categoriesServices.js:3:const fetchCategories = async (token) 
+=> {
+src\services\categoriesServices.js:8:    const { data } = await 
+axios.get("/api/category/", config);
+src\services\categoriesServices.js:9:    
+console.log("categoryService:fetchCategories() Success: ", data);
+src\services\categoriesServices.js:13:      
+"categoryService:fetchCategories() Error: ",
+src\services\categoriesServices.js:20:const addCategory = async (category, 
+token) => {
+src\services\categoriesServices.js:25:    const { data } = await 
+axios.post("/api/category/", category, config);
+src\services\categoriesServices.js:26:    
+console.log("categoryService:addCategory() Success: ", data);
+src\services\categoriesServices.js:30:      "categoryService:addCategory() 
+Error: ",
+src\services\categoriesServices.js:37:const deleteCategory = async (catId, 
+token) => {
+src\services\categoriesServices.js:42:    const { data } = await 
+axios.delete(`/api/category/${catId}/`, config);
+src\services\categoriesServices.js:43:    
+console.log("categoryService:deleteCategory()  Success: ", data);
+src\services\categoriesServices.js:50:      
+"categoryService:deleteCategory()  Error: ",
+src\services\categoriesServices.js:60:const updateCategory = async 
+(category, token) => {
+src\services\categoriesServices.js:66:      
+`/api/category/${category.catId}/`,
+src\services\categoriesServices.js:67:      category,
+src\services\categoriesServices.js:70:    
+console.log("categoryService:updateCategory()  Success: ", data);
+src\services\categoriesServices.js:78:      
+"categoryService:updateCategory()  Error: ",
+src\services\categoriesServices.js:90:  addCategory,
+src\services\categoriesServices.js:91:  fetchCategories,
+src\services\categoriesServices.js:92:  updateCategory,
+src\services\categoriesServices.js:93:  deleteCategory,
+src\services\quizzesServices.js:3:const fetchQuizzes = async (token, catId) 
+=> {
+src\services\quizzesServices.js:10:    if (catId === null) {
+src\services\quizzesServices.js:14:      const { data } = await 
+axios.get(`/api/quiz/?catId=${catId}`, config);
+src\App.js:26:import AdminAddCategoryPage from 
+"./pages/admin/categories/AdminAddCategoryPage";
+src\App.js:28:import AdminUpdateCategoryPage from 
+"./pages/admin/categories/AdminUpdateCategoryPage";
+src\App.js:76:        <Route path="/adminAddCategory" 
+element={<AdminAddCategoryPage />} />
+src\App.js:78:          path="/adminUpdateCategory/:catId"
+src\App.js:79:          element={<AdminUpdateCategoryPage />}
+src\store.js:5:import { categoriesReducer } from 
+"./reducers/categoriesReducer";
+src\store.js:13:  categoriesReducer: categoriesReducer,
+
+

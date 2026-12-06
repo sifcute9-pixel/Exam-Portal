@@ -1,0 +1,124 @@
+﻿
+src\components\DashboardLayout.js:20:  role,
+src\components\DashboardLayout.js:33:      return JSON.parse(localStorage.getItem("user") || "null");
+src\components\DashboardLayout.js:49:    const savedTheme = localStorage.getItem("examPortalTheme");
+src\components\DashboardLayout.js:51:    localStorage.clear();
+src\components\DashboardLayout.js:54:      localStorage.setItem("examPortalTheme", savedTheme);
+src\components\DashboardLayout.js:131:          <div className="dashboard-role-card">
+src\components\DashboardLayout.js:132:            <div className="dashboard-role-icon">
+src\components\DashboardLayout.js:136:              <div className="dashboard-role-name">{role}</div>
+src\components\DashboardLayout.js:137:              <div className="dashboard-role-description">
+src\components\DashboardLayout.js:184:              to={role === "Admin" ? "/adminProfile" : "/profile"}
+src\components\DashboardLayout.js:198:                {role.toUpperCase()} WORKSPACE
+src\components\Header.js:21:    Boolean(localStorage.getItem("jwtToken"))
+src\components\Header.js:27:    () => localStorage.getItem(THEME_KEY) || "dark"
+src\components\Header.js:31:    localStorage.getItem("user") || "null"
+src\components\Header.js:38:  const isAdmin = user?.roles?.some(
+src\components\Header.js:39:    (role) => role.roleName === "ADMIN"
+src\components\Header.js:47:    localStorage.setItem(THEME_KEY, theme);
+src\components\Header.js:52:    setIsLoggedIn(Boolean(localStorage.getItem("jwtToken")));
+src\components\Header.js:69:      localStorage.getItem(THEME_KEY) || theme;
+src\components\Header.js:71:    localStorage.clear();
+src\components\Header.js:72:    localStorage.setItem(THEME_KEY, savedTheme);
+src\components\Header.js:142:                  <span className="examHeader__previewRole">
+src\components\Loader.js:7:      role="status"
+src\components\Question.js:21:  const token = JSON.parse(localStorage.getItem("jwtToken"));
+src\components\Question.js:37:      localStorage.getItem("answers")
+src\components\Question.js:42:      localStorage.setItem(
+src\components\Question.js:47:      localStorage.setItem(
+src\pages\admin\questions\AdminAddQuestionsPage.js:27:  const token = JSON.parse(localStorage.getItem("jwtToken"));
+src\pages\admin\questions\AdminQuestionsPage.js:20:  const token = JSON.parse(localStorage.getItem("jwtToken"));
+src\pages\admin\questions\AdminQuestionsPage.js:28:    if (!localStorage.getItem("jwtToken")) navigate("/");
+src\pages\admin\questions\AdminUpdateQuestionPage.js:53:  const token = JSON.parse(localStorage.getItem("jwtToken"));
+src\pages\admin\quizzes\AdminAddQuiz.js:15:  const savedToken = localStorage.getItem("jwtToken");
+src\pages\admin\quizzes\AdminQuizzesPage.js:16:  const token = JSON.parse(localStorage.getItem("jwtToken"));
+src\pages\admin\quizzes\AdminQuizzesPage.js:71:    if (!localStorage.getItem("jwtToken")) navigate("/");
+src\pages\admin\quizzes\AdminUpdateQuiz.js:15:  const savedToken = localStorage.getItem("jwtToken");
+src\pages\admin\AdminDashboardPage.js:28:      role="Quản trị viên"
+src\pages\admin\AdminProfilePage.js:29:    localStorage.getItem("jwtToken") || "null"
+src\pages\admin\AdminProfilePage.js:178:                    {user.roles?.map((role) => role.roleName).join(", ")}
+src\pages\admin\AdminQuizResultPage.js:27:    localStorage.getItem("jwtToken")
+src\pages\admin\AdminQuizResultPage.js:31:    localStorage.getItem("user")
+src\pages\admin\AdminUsersPage.js:33:const ROLE_OPTIONS = ["USER", "TEACHER", "ADMIN"];
+src\pages\admin\AdminUsersPage.js:41:  roles: ["USER"],
+src\pages\admin\AdminUsersPage.js:72:  const [roleFilter, setRoleFilter] = useState("ALL");
+src\pages\admin\AdminUsersPage.js:83:  const loadUsers = async () => {
+src\pages\admin\AdminUsersPage.js:98:    loadUsers();
+src\pages\admin\AdminUsersPage.js:114:      const roles = user.roles || [];
+src\pages\admin\AdminUsersPage.js:116:      const matchesRole =
+src\pages\admin\AdminUsersPage.js:117:        roleFilter === "ALL" || roles.includes(roleFilter);
+src\pages\admin\AdminUsersPage.js:124:      return matchesSearch && matchesRole && matchesStatus;
+src\pages\admin\AdminUsersPage.js:126:  }, [users, search, roleFilter, statusFilter]);
+src\pages\admin\AdminUsersPage.js:149:        roles: user.roles || ["USER"],
+src\pages\admin\AdminUsersPage.js:176:  const handleRoleChange = (event) => {
+src\pages\admin\AdminUsersPage.js:177:    const selectedRoles = Array.from(
+src\pages\admin\AdminUsersPage.js:184:      roles: selectedRoles,
+src\pages\admin\AdminUsersPage.js:197:      if (!formData.roles.length) {
+src\pages\admin\AdminUsersPage.js:208:          roles: formData.roles,
+src\pages\admin\AdminUsersPage.js:221:          roles: formData.roles,
+src\pages\admin\AdminUsersPage.js:232:      await loadUsers();
+src\pages\admin\AdminUsersPage.js:260:      await loadUsers();
+src\pages\admin\AdminUsersPage.js:269:  const getRoleLabel = (role) => {
+src\pages\admin\AdminUsersPage.js:270:    switch (role) {
+src\pages\admin\AdminUsersPage.js:278:        return role;
+src\pages\admin\AdminUsersPage.js:338:            value={roleFilter}
+src\pages\admin\AdminUsersPage.js:339:            onChange={(e) => setRoleFilter(e.target.value)}
+src\pages\admin\AdminUsersPage.js:358:            onClick={loadUsers}
+src\pages\admin\AdminUsersPage.js:420:                        <div className="adminUsersPage__roles">
+src\pages\admin\AdminUsersPage.js:421:                          {(user.roles || []).map((role) => (
+src\pages\admin\AdminUsersPage.js:423:                              key={role}
+src\pages\admin\AdminUsersPage.js:425:                                role === "ADMIN"
+src\pages\admin\AdminUsersPage.js:427:                                  : role === "TEACHER"
+src\pages\admin\AdminUsersPage.js:432:                              {getRoleLabel(role)}
+src\pages\admin\AdminUsersPage.js:559:                value={formData.roles}
+src\pages\admin\AdminUsersPage.js:560:                onChange={handleRoleChange}
+src\pages\admin\AdminUsersPage.js:563:                {ROLE_OPTIONS.map((role) => (
+src\pages\admin\AdminUsersPage.js:564:                  <option key={role} value={role}>
+src\pages\admin\AdminUsersPage.js:565:                    {getRoleLabel(role)}
+src\pages\teacher\TeacherClassesPage.js:34:  const savedToken = localStorage.getItem("jwtToken");
+src\pages\teacher\TeacherClassesPage.js:238:      role="Giảng viên"
+src\pages\teacher\TeacherDashboardPage.js:24:      role="Giảng viên"
+src\pages\teacher\TeacherQuizFormPage.js:31:  const savedToken = localStorage.getItem("jwtToken");
+src\pages\teacher\TeacherQuizFormPage.js:281:        role="Giảng viên"
+src\pages\teacher\TeacherQuizFormPage.js:301:      role="Giảng viên"
+src\pages\teacher\TeacherQuizzesPage.js:34:  const savedToken = localStorage.getItem("jwtToken");
+src\pages\teacher\TeacherQuizzesPage.js:156:      role="Giảng viên"
+src\pages\users\UserDashboardPage.js:24:      role="Sinh viên"
+src\pages\users\UserProfilePage.js:28:  const token = JSON.parse(localStorage.getItem("jwtToken") || "null");
+src\pages\users\UserProfilePage.js:168:                  <td>{user.roles?.map((role) => role.roleName).join(", ")}</td>
+src\pages\users\UserQuestionsPage.js:41:    localStorage.getItem("jwtToken")
+src\pages\users\UserQuestionsPage.js:45:    localStorage.getItem("user")
+src\pages\users\UserQuestionsPage.js:90:        const savedAttempt = localStorage.getItem(attemptKey);
+src\pages\users\UserQuestionsPage.js:122:          localStorage.removeItem(attemptKey);
+src\pages\users\UserQuestionsPage.js:123:          localStorage.removeItem("answers");
+src\pages\users\UserQuestionsPage.js:169:        localStorage.setItem(
+src\pages\users\UserQuestionsPage.js:218:      localStorage.getItem("answers") || "{}"
+src\pages\users\UserQuestionsPage.js:235:const savedAttempt = localStorage.getItem(attemptKey);
+src\pages\users\UserQuestionsPage.js:280:          localStorage.removeItem("answers");
+src\pages\users\UserQuestionsPage.js:281:          localStorage.removeItem(attemptKey);
+src\pages\users\UserQuestionsPage.js:349:      const savedAttempt = localStorage.getItem(attemptKey);
+src\pages\users\UserQuizManualPage.js:42:    localStorage.getItem("jwtToken")
+src\pages\users\UserQuizManualPage.js:73:        localStorage.getItem("user")
+src\pages\users\UserQuizManualPage.js:99:      localStorage.getItem("user")
+src\pages\users\UserQuizResultPage.js:42:    localStorage.getItem("jwtToken")
+src\pages\users\UserQuizResultPage.js:46:    localStorage.getItem("user")
+src\pages\users\UserQuizzesPage.js:12:  const token = JSON.parse(localStorage.getItem("jwtToken"));
+src\pages\users\UserQuizzesPage.js:30:    if (!localStorage.getItem("jwtToken")) navigate("/");
+src\pages\LoginPage.js:12:// Đọc dữ liệu từ localStorage an toàn
+src\pages\LoginPage.js:15:    const value = localStorage.getItem(key);
+src\pages\LoginPage.js:29:// Điều hướng theo role
+src\pages\LoginPage.js:30:const redirectByRole = (roles, navigate) => {
+src\pages\LoginPage.js:31:  if (!Array.isArray(roles)) {
+src\pages\LoginPage.js:36:  if (roles.some((role) => role.roleName === "ADMIN")) {
+src\pages\LoginPage.js:38:  } else if (roles.some((role) => role.roleName === "TEACHER")) {
+src\pages\LoginPage.js:65:        redirectByRole(data.payload?.roles, navigate);
+src\pages\LoginPage.js:72:    const token = getStoredValue("jwtToken");
+src\pages\LoginPage.js:76:      redirectByRole(user.roles, navigate);
+src\reducers\authReducer.js:35:const user = localStorage.getItem("user");
+src\services\adminUserServices.js:10:    token = JSON.parse(localStorage.getItem("jwtToken") || "null");
+src\services\adminUserServices.js:12:    token = localStorage.getItem("jwtToken");
+src\services\authServices.js:30:    if (data && data.jwtToken.length) {
+src\services\authServices.js:31:      localStorage.setItem("user", JSON.stringify(data.user));
+src\services\authServices.js:32:      localStorage.setItem("jwtToken", JSON.stringify(data.jwtToken));
+
+

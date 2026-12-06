@@ -1,0 +1,77 @@
+
+.userProfilePage__container {
+  display: flex;
+  min-height: calc(100vh - 64px);
+  background: #f4f6fb;
+}
+
+.userProfilePage__sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+}
+
+.userProfilePage__content {
+  flex: 1;
+  min-width: 0;
+  align-self: flex-start;
+  text-align: center;
+  margin: 32px;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(31, 45, 61, 0.06);
+}
+
+.userProfilePage__content--profilePic {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 3px solid #dbeafe;
+  padding: 3px;
+  margin-bottom: 20px;
+}
+
+.userProfilePage__content--table {
+  width: 100%;
+  max-width: 620px;
+  margin: 24px auto 0;
+  border: 1px solid #e5eaf2;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.userProfilePage__content--table td {
+  padding: 15px 20px;
+  vertical-align: middle;
+}
+
+.userProfilePage__content--table td:first-child {
+  width: 40%;
+  color: #64748b;
+  font-weight: 500;
+  background: #f8fafc;
+}
+
+.userProfilePage__content--table td:last-child {
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  .userProfilePage__container {
+    align-items: stretch;
+  }
+
+  .userProfilePage__content {
+    margin: 16px;
+    padding: 20px 14px;
+  }
+
+  .userProfilePage__content--table td {
+    padding: 12px 10px;
+  }
+}

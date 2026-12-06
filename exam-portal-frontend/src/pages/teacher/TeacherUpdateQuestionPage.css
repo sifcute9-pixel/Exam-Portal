@@ -1,0 +1,127 @@
+
+.teacher-update-question-page {
+  padding: 20px;
+}
+
+.teacher-update-question-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-size: 15px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.teacher-update-question-form {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.teacher-update-question-form h2 {
+  margin: 0 0 24px;
+  color: #1e293b;
+  font-size: 24px;
+}
+
+.teacher-update-question-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.teacher-update-question-field label {
+  font-weight: 600;
+  color: #334155;
+}
+
+.teacher-update-question-field input,
+.teacher-update-question-field textarea,
+.teacher-update-question-field select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #1e293b;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.teacher-update-question-field textarea {
+  resize: vertical;
+  min-height: 65px;
+}
+
+.teacher-update-question-field input:focus,
+.teacher-update-question-field textarea:focus,
+.teacher-update-question-field select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+.teacher-update-question-row {
+  display: flex;
+  gap: 20px;
+}
+
+.teacher-update-question-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.teacher-update-question-save:hover {
+  background: #1d4ed8;
+}
+
+.teacher-update-question-save:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.teacher-update-question-message,
+.teacher-update-question-error {
+  padding: 20px;
+  border-radius: 8px;
+  background: #fff;
+  color: #475569;
+}
+
+.teacher-update-question-error {
+  color: #dc2626;
+}
+
+@media (max-width: 700px) {
+  .teacher-update-question-page {
+    padding: 12px;
+  }
+
+  .teacher-update-question-form {
+    padding: 18px;
+  }
+
+  .teacher-update-question-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

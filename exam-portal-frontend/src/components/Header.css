@@ -1,0 +1,288 @@
+
+.examHeader {
+  position: relative;
+  z-index: 1050;
+  width: 100%;
+}
+
+.examHeader__navbar {
+  min-height: 68px;
+  padding: 8px 0;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color var(--transition);
+}
+
+.examHeader__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.examHeader__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--text-primary) !important;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.examHeader__brand:hover {
+  color: var(--primary-hover) !important;
+}
+
+.examHeader__brandIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.examHeader__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.examHeader__themeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font-size: 17px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.examHeader__themeButton:hover {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.examHeader__avatarButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.examHeader__avatarButton:hover,
+.examHeader__avatarButton.is-open {
+  background: var(--surface-hover);
+  border-color: var(--border-color);
+}
+
+.examHeader__avatarButton:focus-visible,
+.examHeader__themeButton:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.examHeader__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.examHeader__accountPreview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.examHeader__previewName {
+  max-width: 150px;
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.examHeader__previewRole {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.examHeader__chevron {
+  margin-left: 4px;
+  color: var(--text-secondary);
+  font-size: 9px;
+}
+
+.examHeader__guestNav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.examHeader__guestNav .nav-link {
+  padding: 9px 15px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.examHeader__guestNav .nav-link:hover {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+}
+
+/* Account dropdown */
+.examHeader__accountPanel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 24px;
+  z-index: 1060;
+  width: 290px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--surface-card);
+  box-shadow: var(--card-shadow);
+  animation: accountPanelOpen 0.18s ease-out;
+}
+
+.examHeader__accountBanner {
+  padding: 20px;
+  background: var(--primary);
+  color: #fff;
+}
+
+.examHeader__accountName {
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.examHeader__accountUsername {
+  margin-top: 5px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.examHeader__accountActions {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+}
+
+.examHeader__accountItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.examHeader__accountItem:hover {
+  background: var(--surface-hover);
+  color: var(--primary-hover);
+}
+
+.examHeader__itemIcon {
+  width: 22px;
+  text-align: center;
+}
+
+.examHeader__logout:hover {
+  color: var(--danger);
+}
+
+@keyframes accountPanelOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .examHeader__container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .examHeader__brand {
+    gap: 7px;
+    font-size: 1.05rem;
+  }
+
+  .examHeader__brandIcon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+
+  .examHeader__right {
+    gap: 8px;
+  }
+
+  .examHeader__accountPreview {
+    display: none;
+  }
+
+  .examHeader__avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .examHeader__accountPanel {
+    right: 12px;
+    width: min(290px, calc(100vw - 24px));
+  }
+}
+
+
+.examHeader__aiItem {
+  color: var(--primary-hover);
+  font-weight: 700;
+}
