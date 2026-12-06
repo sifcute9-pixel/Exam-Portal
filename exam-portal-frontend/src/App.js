@@ -1,4 +1,3 @@
-
 import {
   BrowserRouter as Router,
   Route,
@@ -16,6 +15,7 @@ import UserDashboardPage from "./pages/users/UserDashboardPage";
 import StudentClassesPage from "./pages/users/StudentClassesPage";
 import TeacherDashboardPage from "./pages/teacher/TeacherDashboardPage";
 import TeacherClassesPage from "./pages/teacher/TeacherClassesPage";
+import TeacherStudentsPage from "./pages/teacher/TeacherStudentsPage";
 import TeacherQuizzesPage from "./pages/teacher/TeacherQuizzesPage";
 import TeacherAddQuizPage from "./pages/teacher/TeacherAddQuizPage";
 import TeacherUpdateQuizPage from "./pages/teacher/TeacherUpdateQuizPage";
@@ -110,7 +110,7 @@ const App = () => {
         <Route path="/teacherAddQuestion/:quizId" element={<TeacherAddQuestionPage />} />
         <Route path="/teacherUpdateQuestion/:quesId" element={<TeacherUpdateQuestionPage />} />
         <Route path="/teacherClasses" element={<TeacherClassesPage />} />
-        <Route path="/teacherStudents" element={<Navigate to="/teacherDashboard" replace />} />
+        <Route path="/teacherStudents" element={<TeacherStudentsPage />} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
