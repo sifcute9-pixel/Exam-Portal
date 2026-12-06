@@ -1,4 +1,3 @@
-
 import React, { useEffect, useMemo, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -7,6 +6,7 @@ import { Table, Button, Form, Alert, Spinner } from "react-bootstrap";
 import DashboardLayout from "../../components/DashboardLayout";
 import "../../components/Dashboard.css";
 import "./AdminQuizResultPage.css";
+import "./AdminQuizResultDetails.css";
 
 import { fetchQuizResult } from "../../actions/quizResultActions";
 import * as quizResultConstants from "../../constants/quizResultConstants";
@@ -52,6 +52,42 @@ const formatTime = (seconds) => {
   return `${remainingSeconds} giây`;
 };
 
+const API_URL = "http://localhost:8081/api/quizResult";
+
+const OPTION_KEYS = ["option1", "option2", "option3", "option4"];
+const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+const normalize = (value) =>
+  value === null || value === undefined
+    ? ""
+    : String(value).trim().toLowerCase();
+
+// Xác định đáp án đang xét có phải đáp án đã chọn / đáp án đúng hay không.
+// Dữ liệu có thể lưu dạng "option1" hoặc dạng nội dung đáp án.
+const matchesAnswer = (item, optionKey, code, text) => {
+  if (normalize(code) === "" && normalize(text) === "") return false;
+
+  if (normalize(code) === optionKey) return true;
+
+  return (
+    normalize(text) !== "" &&
+    normalize(text) === normalize(item[optionKey])
+  );
+};
+
+const difficultyLabel = (value) => {
+  switch (normalize(value)) {
+    case "easy":
+      return "Dễ";
+    case "medium":
+      return "Trung bình";
+    case "hard":
+      return "Khó";
+    default:
+      return value || "";
+  }
+};
+
 const formatScore = (score) => {
   if (score === null || score === undefined) return "—";
   return Number(score).toFixed(2);
@@ -70,6 +106,10 @@ const AdminQuizResultPage = () => {
 
   const [loadingDelete, setLoadingDelete] = useState(false);
   const [error, setError] = useState("");
+
+  const [details, setDetails] = useState([]);
+  const [loadingDetails, setLoadingDetails] = useState(false);
+  const [detailsError, setDetailsError] = useState("");
 
   const token = getStoredValue("jwtToken");
   const user = getStoredValue("user");
@@ -98,6 +138,79 @@ const AdminQuizResultPage = () => {
       setError("Không thể tải danh sách kết quả thi.");
     });
   }, [dispatch, navigate, token, user]);
+
+  // Tải danh sách câu hỏi đã làm mỗi khi admin chọn một lượt thi
+  useEffect(() => {
+    if (!selectedResult) {
+      setDetails([]);
+      setDetailsError("");
+      return undefined;
+    }
+
+    let cancelled = false;
+
+    const loadDetails = async () => {
+      setLoadingDetails(true);
+      setDetailsError("");
+      setDetails([]);
+
+      try {
+        const response = await fetch(
+          `${API_URL}/${selectedResult.quizResId}/details`,
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        if (!response.ok) {
+          const message = await response.text();
+          throw new Error(
+            message || "Không thể tải chi tiết các câu hỏi."
+          );
+        }
+
+        const data = await response.json();
+
+        if (!cancelled) {
+          setDetails(Array.isArray(data) ? data : []);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setDetailsError(
+            err.message || "Không thể tải chi tiết các câu hỏi."
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setLoadingDetails(false);
+        }
+      }
+    };
+
+    loadDetails();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedResult, token]);
+
+  const detailStats = useMemo(() => {
+    const correct = details.filter((item) => item.correct === true).length;
+    const answered = details.filter(
+      (item) => normalize(item.selectedAnswer) !== "" ||
+        normalize(item.selectedAnswerText) !== ""
+    ).length;
+
+    return {
+      total: details.length,
+      correct,
+      wrong: answered - correct,
+      unanswered: details.length - answered,
+    };
+  }, [details]);
 
   const filteredResults = useMemo(() => {
     if (!quizResults) return [];
@@ -129,7 +242,7 @@ const AdminQuizResultPage = () => {
 
     try {
       const response = await fetch(
-        `http://localhost:8081/api/quizResult/${selectedResult.quizResId}`,
+        `${API_URL}/${selectedResult.quizResId}`,
         {
           method: "DELETE",
           headers: {
@@ -280,9 +393,156 @@ const AdminQuizResultPage = () => {
                 </div>
               </div>
 
-              <div className="adminQuizResult__detail-note">
-                Hiện hệ thống chỉ lưu kết quả tổng hợp của lượt thi, chưa lưu
-                chi tiết từng câu hỏi và câu trả lời đã chọn.
+              <div className="adminQuizResult__detail-section">
+                <h3>Các câu hỏi đã làm</h3>
+
+                {loadingDetails ? (
+                  <div className="adminQuizResult__questions-state">
+                    <Spinner size="sm" animation="border" className="me-2" />
+                    Đang tải chi tiết các câu hỏi...
+                  </div>
+                ) : detailsError ? (
+                  <div className="adminQuizResult__questions-state adminQuizResult__questions-state--error">
+                    {detailsError}
+                  </div>
+                ) : details.length === 0 ? (
+                  <div className="adminQuizResult__detail-note">
+                    Lượt thi này không có dữ liệu chi tiết từng câu hỏi. Các
+                    lượt thi được thực hiện trước khi hệ thống lưu chi tiết sẽ
+                    chỉ có kết quả tổng hợp.
+                  </div>
+                ) : (
+                  <>
+                    <div className="adminQuizResult__question-stats">
+                      <span>
+                        Tổng số câu: <strong>{detailStats.total}</strong>
+                      </span>
+                      <span className="is-correct">
+                        Đúng: <strong>{detailStats.correct}</strong>
+                      </span>
+                      <span className="is-wrong">
+                        Sai: <strong>{detailStats.wrong}</strong>
+                      </span>
+                      <span className="is-unanswered">
+                        Bỏ trống: <strong>{detailStats.unanswered}</strong>
+                      </span>
+                    </div>
+
+                    <div className="adminQuizResult__question-list">
+                      {details.map((item, index) => {
+                        const hasAnswer =
+                          normalize(item.selectedAnswer) !== "" ||
+                          normalize(item.selectedAnswerText) !== "";
+
+                        const statusClass = !hasAnswer
+                          ? "is-unanswered"
+                          : item.correct === true
+                          ? "is-correct"
+                          : "is-wrong";
+
+                        const statusText = !hasAnswer
+                          ? "Bỏ trống"
+                          : item.correct === true
+                          ? "Đúng"
+                          : "Sai";
+
+                        return (
+                          <div
+                            key={item.detailId ?? `${item.questionId}-${index}`}
+                            className={`adminQuizResult__question ${statusClass}`}
+                          >
+                            <div className="adminQuizResult__question-head">
+                              <div className="adminQuizResult__question-title">
+                                <span className="adminQuizResult__question-number">
+                                  Câu {index + 1}
+                                </span>
+                                <p>{item.questionContent}</p>
+                              </div>
+
+                              <span
+                                className={`adminQuizResult__question-badge ${statusClass}`}
+                              >
+                                {statusText}
+                              </span>
+                            </div>
+
+                            <div className="adminQuizResult__options">
+                              {OPTION_KEYS.map((optionKey, optionIndex) => {
+                                if (!item[optionKey]) return null;
+
+                                const isSelected = matchesAnswer(
+                                  item,
+                                  optionKey,
+                                  item.selectedAnswer,
+                                  item.selectedAnswerText
+                                );
+
+                                const isRightAnswer = matchesAnswer(
+                                  item,
+                                  optionKey,
+                                  item.correctAnswer,
+                                  item.correctAnswerText
+                                );
+
+                                let optionClass = "adminQuizResult__option";
+                                let optionNote = "";
+
+                                if (isRightAnswer) {
+                                  optionClass += " is-correct";
+                                  optionNote = isSelected
+                                    ? "Đáp án đúng · Học sinh đã chọn"
+                                    : "Đáp án đúng";
+                                } else if (isSelected) {
+                                  optionClass += " is-wrong";
+                                  optionNote = "Học sinh đã chọn";
+                                }
+
+                                return (
+                                  <div
+                                    key={optionKey}
+                                    className={optionClass}
+                                  >
+                                    <span className="adminQuizResult__option-letter">
+                                      {OPTION_LETTERS[optionIndex]}
+                                    </span>
+
+                                    <span className="adminQuizResult__option-text">
+                                      {item[optionKey]}
+                                    </span>
+
+                                    {optionNote && (
+                                      <small>{optionNote}</small>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+
+                            {(item.difficulty || item.explanation) && (
+                              <div className="adminQuizResult__question-meta">
+                                {item.difficulty && (
+                                  <span>
+                                    Độ khó:{" "}
+                                    <strong>
+                                      {difficultyLabel(item.difficulty)}
+                                    </strong>
+                                  </span>
+                                )}
+
+                                {item.explanation && (
+                                  <p>
+                                    <strong>Giải thích:</strong>{" "}
+                                    {item.explanation}
+                                  </p>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
               </div>
 
               <div className="adminQuizResult__detail-actions">

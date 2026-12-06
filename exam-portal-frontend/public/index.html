@@ -28,6 +28,21 @@
     integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous" />
 
 
+  <!-- Áp dụng theme ngay từ đầu để không bị nhấp nháy khi tải trang -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("examPortalTheme");
+        document.documentElement.setAttribute(
+          "data-theme",
+          savedTheme === "light" ? "light" : "dark"
+        );
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+
   <title>React App</title>
 </head>
 

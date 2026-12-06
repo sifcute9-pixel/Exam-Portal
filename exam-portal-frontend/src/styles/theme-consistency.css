@@ -1,0 +1,1311 @@
+/* =====================================================================
+   EXAM PORTAL - THEME CONSISTENCY
+   ---------------------------------------------------------------------
+   Tệp này CHỈ bổ sung quy tắc để giao diện Dark/Light đồng nhất.
+   Không sửa bất kỳ tệp CSS gốc nào:
+   - Phần 1: bảng màu bổ sung.
+   - Phần 2: các trang được thiết kế nền sáng nên cần bù cho Dark Mode.
+   - Phần 3: các trang được thiết kế nền tối nên cần bù cho Light Mode.
+   - Phần 4: thông báo Bootstrap (Alert) và một số màu viết trực tiếp.
+   Mọi quy tắc đều có tiền tố :root[data-theme="..."] nên chỉ có hiệu lực
+   ở đúng theme và luôn ưu tiên hơn CSS gốc.
+   ===================================================================== */
+
+/* ---------- PHẦN 1: BẢNG MÀU BỔ SUNG ---------- */
+
+:root[data-theme="dark"] {
+  --tc-bg: #0b1020;
+  --tc-card: #151f35;
+  --tc-soft: rgba(148, 163, 184, 0.09);
+  --tc-track: rgba(148, 163, 184, 0.3);
+
+  --tc-border: rgba(148, 163, 184, 0.16);
+  --tc-border-strong: rgba(148, 163, 184, 0.3);
+  --tc-faint: rgba(148, 163, 184, 0.5);
+
+  --tc-text: #f1f5f9;
+  --tc-body: #cbd5e1;
+  --tc-muted: #94a3b8;
+
+  --tc-link: #60a5fa;
+  --tc-purple-text: #a99cff;
+  --tc-green-text: #4ade80;
+  --tc-red-text: #f87171;
+  --tc-amber-text: #fbbf24;
+
+  --tc-blue-tint: rgba(59, 130, 246, 0.14);
+  --tc-purple-tint: rgba(129, 114, 245, 0.16);
+  --tc-green-tint: rgba(34, 197, 94, 0.14);
+  --tc-red-tint: rgba(239, 68, 68, 0.13);
+  --tc-amber-tint: rgba(245, 158, 11, 0.15);
+
+  --tc-blue-border: rgba(59, 130, 246, 0.35);
+  --tc-purple-border: rgba(129, 114, 245, 0.38);
+  --tc-green-border: rgba(34, 197, 94, 0.35);
+  --tc-red-border: rgba(239, 68, 68, 0.35);
+  --tc-amber-border: rgba(245, 158, 11, 0.35);
+
+  /* UserQuizReviewPage.css dùng 3 biến này nhưng chưa được định nghĩa ở đâu,
+     nên trang xem lại bài làm luôn bị nền sáng. Khai báo tại đây để theo theme. */
+  --text-color: var(--tc-text);
+  --card-bg: var(--tc-card);
+  --input-bg: var(--tc-soft);
+}
+
+/* ---------- PHẦN 2: DARK MODE CHO CÁC TRANG THIẾT KẾ NỀN SÁNG ---------- */
+
+/* ---- Đăng nhập / Đăng ký ---- */
+
+:root[data-theme="dark"] .auth-page {
+  background: var(--tc-bg);
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .auth-card {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .auth-brand-icon {
+  background: var(--tc-card);
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .auth-mobile-brand {
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .auth-form-heading h2 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .auth-form-heading p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .auth-field label {
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .auth-input-wrap input {
+  border: 1px solid var(--tc-border-strong);
+  background: var(--tc-soft);
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .auth-input-wrap input::placeholder {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .auth-input-wrap input:focus {
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .auth-input-icon {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .auth-password-toggle {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .auth-password-toggle:hover {
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .auth-switch {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .auth-switch a {
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .auth-back-home a {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .auth-back-home a:hover {
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .auth-error {
+  border: 1px solid var(--tc-red-border);
+  background: var(--tc-red-tint);
+  color: var(--tc-red-text);
+}
+
+/* ---- Trang chủ công khai ---- */
+
+:root[data-theme="dark"] .public-dashboard {
+  background: var(--tc-bg);
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .public-hero {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), var(--tc-bg) 65%, rgba(56, 189, 248, 0.1));
+}
+
+:root[data-theme="dark"] .public-eyebrow {
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .public-hero h1 span {
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .public-hero-content > p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .public-button.secondary {
+  border: 1px solid var(--tc-border-strong);
+  background: var(--tc-card);
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .public-button.secondary:hover {
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .public-section-heading > span {
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .public-section-heading p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .public-feature-card {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .public-feature-card:hover {
+  border-color: var(--tc-blue-border);
+}
+
+:root[data-theme="dark"] .public-feature-icon {
+  background: var(--tc-blue-tint);
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .public-feature-card p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .public-cta {
+  background: var(--tc-blue-tint);
+}
+
+:root[data-theme="dark"] .public-cta p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .public-footer {
+  border-top: 1px solid var(--tc-border);
+  color: var(--tc-muted);
+}
+
+/* ---- Giảng viên - Đề kiểm tra ---- */
+
+:root[data-theme="dark"] .teacher-quiz-search {
+  background: var(--tc-card);
+  border: 1px solid var(--tc-border);
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-quiz-search input {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .teacher-quiz-refresh {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-quiz-refresh:hover {
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .teacher-quiz-alert {
+  border: 1px solid var(--tc-red-border);
+  background: var(--tc-red-tint);
+  color: var(--tc-red-text);
+}
+
+:root[data-theme="dark"] .teacher-quiz-summary {
+  background: var(--tc-card);
+  border: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .teacher-quiz-summary-icon {
+  background: var(--tc-blue-tint);
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .teacher-quiz-summary span {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-quiz-summary strong {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .teacher-quiz-section {
+  background: var(--tc-card);
+  border: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .teacher-quiz-section-heading h2 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .teacher-quiz-section-heading p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-quiz-count {
+  background: var(--tc-blue-tint);
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .teacher-quiz-card {
+  border: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .teacher-quiz-card:hover {
+  border-color: var(--tc-blue-border);
+}
+
+:root[data-theme="dark"] .teacher-quiz-card-icon {
+  background: var(--tc-soft);
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-quiz-card-info h3 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .teacher-quiz-description {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-quiz-meta {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-quiz-meta strong {
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-quiz-status.is-active {
+  background: var(--tc-green-tint);
+  color: var(--tc-green-text);
+}
+
+:root[data-theme="dark"] .teacher-quiz-status.is-inactive {
+  background: var(--tc-soft);
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-quiz-edit {
+  border: 1px solid var(--tc-blue-border);
+  background: var(--tc-blue-tint);
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .teacher-quiz-edit:hover {
+  background: var(--tc-blue-tint);
+}
+
+:root[data-theme="dark"] .teacher-quiz-delete {
+  border: 1px solid var(--tc-red-border);
+  background: var(--tc-card);
+  color: var(--tc-red-text);
+}
+
+:root[data-theme="dark"] .teacher-quiz-delete:hover {
+  background: var(--tc-red-tint);
+}
+
+:root[data-theme="dark"] .teacher-quiz-message,
+:root[data-theme="dark"] .teacher-quiz-empty {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-quiz-empty svg {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-quiz-empty h3 {
+  color: var(--tc-body);
+}
+
+/* ---- Giảng viên - Form đề kiểm tra ---- */
+
+:root[data-theme="dark"] .teacher-quiz-back {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-quiz-back:hover {
+  color: var(--tc-link);
+  border-color: var(--tc-blue-border);
+}
+
+:root[data-theme="dark"] .teacher-quiz-form {
+  background: var(--tc-card);
+  border: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .teacher-quiz-form-heading h2 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .teacher-quiz-form-heading h3 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .teacher-quiz-form-heading p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-quiz-form-group label {
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-quiz-form-group label span {
+  color: var(--tc-red-text);
+}
+
+:root[data-theme="dark"] .teacher-quiz-form-group input,
+:root[data-theme="dark"] .teacher-quiz-form-group textarea,
+:root[data-theme="dark"] .teacher-quiz-form-group select {
+  border: 1px solid var(--tc-border-strong);
+  background: var(--tc-card);
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .teacher-quiz-form-group input:disabled {
+  background: var(--tc-soft);
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-quiz-form-group small {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-quiz-form-divider {
+  background: var(--tc-soft);
+}
+
+:root[data-theme="dark"] .teacher-quiz-total {
+  background: var(--tc-soft);
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-quiz-total strong {
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .teacher-quiz-publish {
+  border-top: 1px solid var(--tc-border);
+  border-bottom: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .teacher-quiz-publish strong {
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-quiz-publish p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-quiz-switch span {
+  background: var(--tc-track);
+}
+
+:root[data-theme="dark"] .teacher-quiz-switch span::before {
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .teacher-quiz-cancel {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-quiz-cancel:hover {
+  background: var(--tc-soft);
+}
+
+:root[data-theme="dark"] .teacher-quiz-form-error {
+  border: 1px solid var(--tc-red-border);
+  background: var(--tc-red-tint);
+  color: var(--tc-red-text);
+}
+
+:root[data-theme="dark"] .teacher-quiz-form-message {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+  color: var(--tc-muted);
+}
+
+/* ---- Giảng viên - Danh sách câu hỏi ---- */
+
+:root[data-theme="dark"] .teacher-questions-back,
+:root[data-theme="dark"] .teacher-add-question-back {
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-questions-heading {
+  background: var(--tc-card);
+  border: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .teacher-questions-heading h2 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .teacher-questions-heading p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-questions-heading span {
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-question-card {
+  background: var(--tc-card);
+  border: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .teacher-question-title {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .teacher-question-title span {
+  background: var(--tc-blue-tint);
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .teacher-question-option {
+  border: 1px solid var(--tc-border);
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-question-option.correct {
+  background: var(--tc-green-tint);
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .teacher-question-explanation {
+  background: var(--tc-soft);
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-questions-message,
+:root[data-theme="dark"] .teacher-questions-error,
+:root[data-theme="dark"] .teacher-questions-empty {
+  background: var(--tc-card);
+  border: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .teacher-questions-error {
+  color: var(--tc-red-text);
+}
+
+:root[data-theme="dark"] .teacher-questions-empty svg {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-questions-empty h3 {
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-questions-empty p {
+  color: var(--tc-muted);
+}
+
+/* ---- Giảng viên - Thêm câu hỏi ---- */
+
+:root[data-theme="dark"] .teacher-add-question-form {
+  background: var(--tc-card);
+  border: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .teacher-add-question-heading h2 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .teacher-add-question-heading p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .teacher-add-question-group label {
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-add-question-group input,
+:root[data-theme="dark"] .teacher-add-question-group textarea,
+:root[data-theme="dark"] .teacher-add-question-group select {
+  border: 1px solid var(--tc-border-strong);
+}
+
+:root[data-theme="dark"] .teacher-add-question-error {
+  background: var(--tc-red-tint);
+  color: var(--tc-red-text);
+}
+
+:root[data-theme="dark"] .teacher-add-question-cancel {
+  background: var(--tc-soft);
+  color: var(--tc-body);
+}
+
+/* ---- Giảng viên - Sửa câu hỏi ---- */
+
+:root[data-theme="dark"] .teacher-update-question-back {
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .teacher-update-question-form {
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .teacher-update-question-form h2 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .teacher-update-question-field label {
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-update-question-field input,
+:root[data-theme="dark"] .teacher-update-question-field textarea,
+:root[data-theme="dark"] .teacher-update-question-field select {
+  border: 1px solid var(--tc-border-strong);
+  color: var(--tc-text);
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .teacher-update-question-message,
+:root[data-theme="dark"] .teacher-update-question-error {
+  background: var(--tc-card);
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .teacher-update-question-error {
+  color: var(--tc-red-text);
+}
+
+/* ---- Sinh viên - Lớp học của tôi ---- */
+
+:root[data-theme="dark"] .student-classes__join {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .student-classes__join-icon {
+  background: var(--tc-purple-tint);
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .student-classes__join-heading h3 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .student-classes__join-heading p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-classes__join-form input {
+  border: 1px solid var(--tc-border-strong);
+}
+
+:root[data-theme="dark"] .student-classes__stat-card {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .student-classes__stat-icon.purple {
+  background: var(--tc-purple-tint);
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .student-classes__stat-icon.blue {
+  background: var(--tc-blue-tint);
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .student-classes__stat-card span {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-classes__stat-card h3 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .student-classes__message.success {
+  border: 1px solid var(--tc-green-border);
+  background: var(--tc-green-tint);
+  color: var(--tc-green-text);
+}
+
+:root[data-theme="dark"] .student-classes__message.error {
+  border: 1px solid var(--tc-red-border);
+  background: var(--tc-red-tint);
+  color: var(--tc-red-text);
+}
+
+:root[data-theme="dark"] .student-classes__section {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .student-classes__section-header h3 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .student-classes__section-header p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-classes__search {
+  border: 1px solid var(--tc-border-strong);
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-classes__search input {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .student-classes__search button {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-class-card {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .student-class-card__icon {
+  background: var(--tc-purple-tint);
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .student-class-card__top span {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-class-card__body h4 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .student-class-card__body p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-class-card__code {
+  background: var(--tc-soft);
+}
+
+:root[data-theme="dark"] .student-class-card__code span {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-class-card__code strong {
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .student-class-card__metadata {
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .student-class-card__metadata span {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-class-card__metadata strong {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .student-class-card__footer {
+  border-top: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .student-class-card__footer > span {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-class-card__footer button {
+  border: 1px solid var(--tc-red-border);
+  background: var(--tc-card);
+  color: var(--tc-red-text);
+}
+
+:root[data-theme="dark"] .student-class-card__footer button:hover {
+  background: var(--tc-red-tint);
+}
+
+:root[data-theme="dark"] .student-classes__empty-icon {
+  background: var(--tc-purple-tint);
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .student-classes__state h4 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .student-classes__state p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-classes__spinner {
+  border: 4px solid var(--tc-purple-border);
+}
+
+/* ---- Sinh viên - Chi tiết lớp học ---- */
+
+:root[data-theme="dark"] .student-class-detail__back {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__back:hover {
+  background: var(--tc-purple-tint);
+  border-color: var(--tc-purple-border);
+}
+
+:root[data-theme="dark"] .student-class-detail__info-card {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .student-class-detail__info-icon.purple {
+  background: var(--tc-purple-tint);
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__info-icon.blue {
+  background: var(--tc-blue-tint);
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .student-class-detail__info-icon.orange {
+  background: var(--tc-amber-tint);
+  color: var(--tc-amber-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__info-icon.green {
+  background: var(--tc-green-tint);
+  color: var(--tc-green-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__info-card span {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-class-detail__info-card strong {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__quiz-section {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .student-class-detail__section-header h3 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__section-header p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-class-detail__quiz-count {
+  background: var(--tc-purple-tint);
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__quiz-card {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .student-class-detail__quiz-icon {
+  background: var(--tc-purple-tint);
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__quiz-top span {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-class-detail__quiz-body h4 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__quiz-body p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-class-detail__teacher {
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__teacher span {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-class-detail__teacher strong {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__quiz-divider {
+  background: var(--tc-soft);
+}
+
+:root[data-theme="dark"] .student-class-detail__quiz-meta > div {
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__quiz-meta strong {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__quiz-meta span {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-class-detail__state h4 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__state p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .student-class-detail__state.error h4 {
+  color: var(--tc-red-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__empty-icon {
+  background: var(--tc-purple-tint);
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .student-class-detail__spinner {
+  border: 4px solid var(--tc-purple-border);
+}
+
+/* ---- Sinh viên - Màn hình làm bài ---- */
+
+:root[data-theme="dark"] .exam-page {
+  background: var(--tc-bg);
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .exam-header {
+  background: var(--tc-card);
+  border-bottom: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .exam-header__label {
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .exam-header__title h2 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .exam-header__title p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .exam-timer {
+  border: 1px solid var(--tc-purple-border);
+  background: var(--tc-soft);
+}
+
+:root[data-theme="dark"] .exam-timer__label {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .exam-timer strong {
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .exam-timer--warning {
+  background: var(--tc-red-tint);
+  border-color: var(--tc-red-border);
+}
+
+:root[data-theme="dark"] .exam-timer--warning strong {
+  color: var(--tc-red-text);
+}
+
+:root[data-theme="dark"] .exam-section-heading h3 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .exam-section-heading p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .exam-progress {
+  background: var(--tc-purple-tint);
+  color: var(--tc-purple-text);
+}
+
+:root[data-theme="dark"] .exam-question-card {
+  background: var(--tc-card);
+  border: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .exam-question-card .question__content {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .exam-question-card .question__options--optionDiv {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .exam-question-card .question__options--optionDiv:hover {
+  background: var(--tc-soft);
+}
+
+:root[data-theme="dark"] .exam-question-card .question__options--optionText {
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .exam-bottom-submit {
+  background: var(--tc-card);
+  border: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .exam-bottom-submit p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .exam-navigation {
+  background: var(--tc-card);
+  border: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .exam-navigation__header h3 {
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .exam-navigation__header span {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .exam-question-number {
+  border: 1px solid var(--tc-border);
+  background: var(--tc-soft);
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .exam-question-number.current {
+  outline: 3px solid var(--tc-purple-border);
+}
+
+:root[data-theme="dark"] .exam-navigation__legend {
+  border-top: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .exam-navigation__legend > div {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .legend-dot--unanswered {
+  background: var(--tc-soft);
+  border: 1px solid var(--tc-border-strong);
+}
+
+:root[data-theme="dark"] .legend-dot--current {
+  background: var(--tc-card);
+}
+
+:root[data-theme="dark"] .exam-navigation__summary {
+  border-top: 1px solid var(--tc-border);
+}
+
+:root[data-theme="dark"] .exam-navigation__summary > div {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .exam-navigation__summary strong {
+  color: var(--tc-text);
+}
+
+/* ---- Sinh viên - Xem lại bài làm ---- */
+
+:root[data-theme="dark"] .quizReview__heading p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .quizReview__score span,
+:root[data-theme="dark"] .quizReview__stat span {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .quizReview__score strong {
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .quizReview__score small {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .quizReview__stat.correct strong {
+  color: var(--tc-green-text);
+}
+
+:root[data-theme="dark"] .quizReview__stat.wrong strong {
+  color: var(--tc-red-text);
+}
+
+:root[data-theme="dark"] .quizReview__stat.unanswered strong {
+  color: var(--tc-amber-text);
+}
+
+:root[data-theme="dark"] .quizReview__section-heading p {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .quizReview__section-heading > span {
+  background: var(--tc-blue-tint);
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .quizReview__question {
+  border-left: 4px solid var(--tc-faint);
+}
+
+:root[data-theme="dark"] .quizReview__question-title > span {
+  background: var(--tc-blue-tint);
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .quizReview__status.status-correct {
+  background: var(--tc-green-tint);
+  color: var(--tc-green-text);
+}
+
+:root[data-theme="dark"] .quizReview__status.status-wrong {
+  background: var(--tc-red-tint);
+  color: var(--tc-red-text);
+}
+
+:root[data-theme="dark"] .quizReview__status.status-unanswered {
+  background: var(--tc-amber-tint);
+  color: var(--tc-amber-text);
+}
+
+:root[data-theme="dark"] .quizReview__difficulty {
+  color: var(--tc-muted);
+}
+
+:root[data-theme="dark"] .quizReview__difficulty strong {
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .quizReview__option-letter {
+  background: var(--tc-soft);
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .quizReview__option.option-correct {
+  background: var(--tc-green-tint);
+}
+
+:root[data-theme="dark"] .quizReview__option.option-correct small {
+  color: var(--tc-green-text);
+}
+
+:root[data-theme="dark"] .quizReview__option.option-wrong {
+  background: var(--tc-red-tint);
+  border-color: var(--tc-red-border);
+}
+
+:root[data-theme="dark"] .quizReview__option.option-wrong small {
+  color: var(--tc-red-text);
+}
+
+:root[data-theme="dark"] .quizReview__explanation {
+  background: var(--tc-blue-tint);
+}
+
+:root[data-theme="dark"] .quizReview__explanation strong {
+  color: var(--tc-link);
+}
+
+:root[data-theme="dark"] .quizReview__explanation p {
+  color: var(--tc-body);
+}
+
+:root[data-theme="dark"] .quizReview__empty p {
+  color: var(--tc-muted);
+}
+
+
+/* ---------- PHẦN 3: LIGHT MODE CHO CÁC TRANG THIẾT KẾ NỀN TỐI ---------- */
+
+/* Kết quả bài thi (Admin và Sinh viên) */
+:root[data-theme="light"] .adminQuizResult__filters .form-control,
+:root[data-theme="light"] .userQuizResult__filters .form-control,
+:root[data-theme="light"] .adminQuizResult__filters .form-control:focus,
+:root[data-theme="light"] .userQuizResult__filters .form-control:focus {
+  background: #ffffff;
+  color: #172033;
+}
+
+:root[data-theme="light"] .adminQuizResult__filters .form-control::placeholder,
+:root[data-theme="light"] .userQuizResult__filters .form-control::placeholder {
+  color: #94a3b8;
+}
+
+:root[data-theme="light"] .adminQuizResult__table thead th,
+:root[data-theme="light"] .userQuizResult__table thead th {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+:root[data-theme="light"] .adminQuizResult__table tbody td,
+:root[data-theme="light"] .userQuizResult__table tbody td {
+  color: #334155;
+}
+
+:root[data-theme="light"] .adminQuizResult__score,
+:root[data-theme="light"] .userQuizResult__score,
+:root[data-theme="light"] .adminQuizResult__detail-grid .adminQuizResult__detail-score,
+:root[data-theme="light"] .userQuizResult__detail-grid .userQuizResult__detail-score {
+  color: #059669;
+}
+
+:root[data-theme="light"] .adminQuizResult__detail-grid > div,
+:root[data-theme="light"] .userQuizResult__detail-grid > div {
+  background: #f8fafc;
+}
+
+:root[data-theme="light"] .adminQuizResult__detail-note {
+  color: #1d4ed8;
+}
+
+:root[data-theme="light"] .userQuizResult__detail-note {
+  color: #4f46e5;
+}
+
+:root[data-theme="light"] .adminQuizResult__back-button:hover,
+:root[data-theme="light"] .userQuizResult__back-button:hover {
+  color: #172033;
+}
+
+/* Hồ sơ cá nhân */
+:root[data-theme="light"] .profile-section-label,
+:root[data-theme="light"] .profile-card-eyebrow,
+:root[data-theme="light"] .profile-intro-icon,
+:root[data-theme="light"] .profile-role,
+:root[data-theme="light"] .profile-card-icon,
+:root[data-theme="light"] .profile-info-label svg,
+:root[data-theme="light"] .profile-security-note {
+  color: #2563eb;
+}
+
+:root[data-theme="light"] .profile-status.active,
+:root[data-theme="light"] .profile-text-active {
+  color: #15803d !important;
+}
+
+:root[data-theme="light"] .profile-status.inactive,
+:root[data-theme="light"] .profile-text-inactive {
+  color: #b91c1c !important;
+}
+
+/* Thông báo, nhãn trạng thái dùng màu sáng dành cho nền tối */
+:root[data-theme="light"] .admin-classes-alert-success {
+  color: #15803d;
+}
+
+:root[data-theme="light"] .admin-classes-alert-error,
+:root[data-theme="light"] .teacher-class-error {
+  color: #b91c1c;
+}
+
+:root[data-theme="light"] .admin-classes-delete,
+:root[data-theme="light"] .teacher-class-delete,
+:root[data-theme="light"] .admin-quiz-action-delete {
+  color: #dc2626;
+}
+
+:root[data-theme="light"] .admin-quiz-action-questions {
+  color: #0369a1;
+}
+
+:root[data-theme="light"] .admin-quiz-field label span {
+  color: #dc2626;
+}
+
+/* Chữ phụ quá nhạt trên nền trắng ở các trang thiết kế nền sáng */
+:root[data-theme="light"] .auth-back-home a,
+:root[data-theme="light"] .public-footer {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .student-class-card__top span,
+:root[data-theme="light"] .student-class-detail__quiz-top span {
+  color: #6b7280;
+}
+
+/* ---------- PHẦN 4: THÔNG BÁO BOOTSTRAP VÀ MÀU VIẾT TRỰC TIẾP ---------- */
+
+:root[data-theme="dark"] .alert-danger {
+  background-color: var(--tc-red-tint);
+  border-color: var(--tc-red-border);
+  color: var(--tc-red-text);
+}
+
+:root[data-theme="dark"] .alert-success {
+  background-color: var(--tc-green-tint);
+  border-color: var(--tc-green-border);
+  color: var(--tc-green-text);
+}
+
+:root[data-theme="dark"] .alert-warning {
+  background-color: var(--tc-amber-tint);
+  border-color: var(--tc-amber-border);
+  color: var(--tc-amber-text);
+}
+
+:root[data-theme="dark"] .alert-info,
+:root[data-theme="dark"] .alert-primary {
+  background-color: var(--tc-blue-tint);
+  border-color: var(--tc-blue-border);
+  color: var(--tc-link);
+}
+
+/* Ô nhập liệu không khai báo màu nền trong CSS gốc */
+:root[data-theme="dark"] .student-classes__join-form input {
+  background: var(--tc-soft);
+  color: var(--tc-text);
+}
+
+:root[data-theme="dark"] .student-classes__search input {
+  background: transparent;
+  color: var(--tc-text);
+}
+
+/* Màu xanh/đỏ viết trực tiếp trong TeacherQuestionsPage.js */
+:root[data-theme="dark"] .teacher-question-card [style*="#15803d"] {
+  color: var(--tc-green-text) !important;
+}
+
+:root[data-theme="dark"] .teacher-question-card [style*="#dc2626"] {
+  color: var(--tc-red-text) !important;
+}

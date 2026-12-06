@@ -1,11 +1,14 @@
 package com.project.examportalbackend.controllers;
 
+import com.project.examportalbackend.models.ClassRoom;
 import com.project.examportalbackend.models.Question;
 import com.project.examportalbackend.models.Quiz;
 import com.project.examportalbackend.models.QuizResult;
 import com.project.examportalbackend.models.QuizResultDetail;
 import com.project.examportalbackend.models.QuizSubmissionRequest;
 import com.project.examportalbackend.models.User;
+
+import com.project.examportalbackend.repository.UserRepository;
 
 import com.project.examportalbackend.services.QuestionService;
 import com.project.examportalbackend.services.QuizResultService;
@@ -38,6 +41,9 @@ public class QuizResultController {
 
     @Autowired
     private QuizResultService quizResultService;
+
+    @Autowired
+    private UserRepository userRepository;
 
     /**
      * Nộp bài và chấm điểm tự động.
@@ -346,8 +352,13 @@ public class QuizResultController {
 
     /**
      * Admin xem toàn bộ kết quả.
+     *
+     * Mỗi phần tử giữ nguyên các trường cũ của QuizResult và bổ sung thêm:
+     * studentName, className, quizId, quizTitle, teacherName, timeSpentSeconds
+     * để trang quản lý kết quả hiển thị đầy đủ thông tin.
      */
     @GetMapping("/all")
+    @Transactional(readOnly = true)
     public ResponseEntity<?> getAllQuizResults(
             @AuthenticationPrincipal User currentUser) {
 
@@ -366,7 +377,108 @@ public class QuizResultController {
                 )
         );
 
-        return ResponseEntity.ok(results);
+        // Lấy một lần toàn bộ sinh viên liên quan để tránh truy vấn lặp lại
+        Set<Long> userIds = new HashSet<>();
+
+        for (QuizResult result : results) {
+            if (result.getUserId() != null) {
+                userIds.add(result.getUserId());
+            }
+        }
+
+        Map<Long, User> usersById = new HashMap<>();
+
+        for (User student : userRepository.findAllById(userIds)) {
+            usersById.put(student.getUserId(), student);
+        }
+
+        List<Map<String, Object>> response = new ArrayList<>();
+
+        for (QuizResult result : results) {
+
+            Map<String, Object> item = new LinkedHashMap<>();
+
+            item.put("quizResId", result.getQuizResId());
+            item.put("userId", result.getUserId());
+            item.put("totalObtainedMarks", result.getTotalObtainedMarks());
+            item.put("attemptDatetime", result.getAttemptDatetime());
+            item.put("remainingTimeSeconds", result.getRemainingTimeSeconds());
+            item.put("totalTimeSeconds", result.getTotalTimeSeconds());
+
+            // Thời gian thực tế đã làm = tổng thời gian - thời gian còn lại
+            Integer total = result.getTotalTimeSeconds();
+            Integer remaining = result.getRemainingTimeSeconds();
+
+            item.put(
+                    "timeSpentSeconds",
+                    total != null && remaining != null
+                            ? Math.max(0, total - remaining)
+                            : null
+            );
+
+            // Thông tin sinh viên
+            User student = result.getUserId() != null
+                    ? usersById.get(result.getUserId())
+                    : null;
+
+            item.put("studentName", buildDisplayName(student));
+            item.put(
+                    "studentUsername",
+                    student != null ? student.getUsername() : null
+            );
+
+            // Thông tin đề thi, lớp học, giảng viên
+            Quiz quiz = result.getQuiz();
+
+            item.put("quizId", quiz != null ? quiz.getQuizId() : null);
+            item.put("quizTitle", quiz != null ? quiz.getTitle() : null);
+
+            ClassRoom classRoom =
+                    quiz != null ? quiz.getClassRoom() : null;
+
+            item.put(
+                    "className",
+                    classRoom != null ? classRoom.getClassName() : null
+            );
+
+            // Ưu tiên người tạo đề, nếu không có thì lấy giảng viên phụ trách lớp
+            User teacher = null;
+
+            if (quiz != null && quiz.getCreatedBy() != null) {
+                teacher = quiz.getCreatedBy();
+            } else if (classRoom != null) {
+                teacher = classRoom.getTeacher();
+            }
+
+            item.put("teacherName", buildDisplayName(teacher));
+
+            response.add(item);
+        }
+
+        return ResponseEntity.ok(response);
+    }
+
+    /**
+     * Admin xóa một lượt thi (kèm toàn bộ chi tiết câu hỏi của lượt đó).
+     */
+    @DeleteMapping("/{quizResId}")
+    public ResponseEntity<?> deleteQuizResult(
+            @PathVariable Long quizResId,
+            @AuthenticationPrincipal User currentUser) {
+
+        if (currentUser == null || !isAdmin(currentUser)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                    .body("Bạn không có quyền xóa lượt thi.");
+        }
+
+        boolean deleted = quizResultService.deleteQuizResult(quizResId);
+
+        if (!deleted) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("Không tìm thấy lượt thi.");
+        }
+
+        return ResponseEntity.ok("Đã xóa lượt thi.");
     }
 
     /**
@@ -464,6 +576,39 @@ public class QuizResultController {
             default:
                 return value;
         }
+    }
+
+    /**
+     * Ghép họ và tên hiển thị, nếu thiếu thì dùng tên đăng nhập.
+     */
+    private String buildDisplayName(User user) {
+
+        if (user == null) {
+            return null;
+        }
+
+        StringBuilder name = new StringBuilder();
+
+        if (user.getFirstName() != null
+                && !user.getFirstName().trim().isEmpty()) {
+            name.append(user.getFirstName().trim());
+        }
+
+        if (user.getLastName() != null
+                && !user.getLastName().trim().isEmpty()) {
+
+            if (name.length() > 0) {
+                name.append(" ");
+            }
+
+            name.append(user.getLastName().trim());
+        }
+
+        if (name.length() == 0) {
+            return user.getUsername();
+        }
+
+        return name.toString();
     }
 
     /**

@@ -10,6 +10,7 @@ import com.project.examportalbackend.services.QuizResultService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -45,13 +46,36 @@ public class QuizResultServiceImpl implements QuizResultService {
     }
 
     @Override
+    @Transactional
     public boolean deleteQuizResult(Long quizResId) {
 
-        if (!quizResultRepository.existsById(quizResId)) {
+        QuizResult result =
+                quizResultRepository.findById(quizResId).orElse(null);
+
+        if (result == null) {
             return false;
         }
 
-        quizResultRepository.deleteById(quizResId);
+        // Xóa chi tiết từng câu hỏi trước để không vi phạm khóa ngoại
+        List<QuizResultDetail> details =
+                quizResultDetailRepository
+                        .findByQuizResult_QuizResIdOrderByDetailIdAsc(
+                                quizResId
+                        );
+
+        if (!details.isEmpty()) {
+            quizResultDetailRepository.deleteAll(details);
+        }
+
+        // Quiz đang cascade ALL tới danh sách kết quả, nên phải gỡ lượt thi
+        // khỏi danh sách đó, nếu không Hibernate sẽ khôi phục lại bản ghi.
+        if (result.getQuiz() != null
+                && result.getQuiz().getQuizResults() != null) {
+
+            result.getQuiz().getQuizResults().remove(result);
+        }
+
+        quizResultRepository.delete(result);
 
         return true;
     }
