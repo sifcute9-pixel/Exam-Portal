@@ -75,12 +75,34 @@ public class QuizController {
             return true;
         }
 
-        return isTeacher(user)
-                && classRoom.getCreatedBy() != null
+        if (!isTeacher(user)) {
+            return false;
+        }
+
+        // Ưu tiên giảng viên được phân công phụ trách lớp
+        if (classRoom.getTeacher() != null) {
+            return Objects.equals(
+                    classRoom.getTeacher().getUserId(),
+                    user.getUserId()
+            );
+        }
+
+        // Lớp cũ chưa có giảng viên phụ trách thì dùng người tạo lớp
+        return classRoom.getCreatedBy() != null
                 && Objects.equals(
                         classRoom.getCreatedBy().getUserId(),
                         user.getUserId()
                 );
+    }
+
+    // Teacher được truy cập Quiz nếu tự tạo hoặc Quiz thuộc lớp mình phụ trách
+    private boolean canTeacherAccessQuiz(Quiz quiz, User user) {
+        if (quiz == null || !isTeacher(user)) {
+            return false;
+        }
+
+        return isOwner(quiz, user)
+                || canManageClass(quiz.getClassRoom(), user);
     }
 
     private ClassRoom getAuthorizedClass(
@@ -231,10 +253,10 @@ public class QuizController {
             return ResponseEntity.ok(quizzes);
         }
 
-        // Teacher chỉ xem Quiz do mình tạo
+        // Teacher xem Quiz do mình tạo và Quiz thuộc lớp mình phụ trách
         if (isTeacher(currentUser)) {
             quizzes = quizzes.stream()
-                    .filter(quiz -> isOwner(quiz, currentUser))
+                    .filter(quiz -> canTeacherAccessQuiz(quiz, currentUser))
                     .collect(Collectors.toList());
 
             return ResponseEntity.ok(quizzes);
@@ -274,7 +296,7 @@ public class QuizController {
         }
 
         if (isTeacher(currentUser)) {
-            if (!isOwner(quiz, currentUser)) {
+            if (!canTeacherAccessQuiz(quiz, currentUser)) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN)
                         .body("Bạn không có quyền truy cập Quiz này");
             }
@@ -321,7 +343,7 @@ public class QuizController {
 
         if (isTeacher(currentUser)) {
             quizzes = quizzes.stream()
-                    .filter(quiz -> isOwner(quiz, currentUser))
+                    .filter(quiz -> canTeacherAccessQuiz(quiz, currentUser))
                     .collect(Collectors.toList());
 
             return ResponseEntity.ok(quizzes);
@@ -403,7 +425,7 @@ public class QuizController {
         }
 
         if (!isAdmin(currentUser)
-                && !isOwner(existingQuiz, currentUser)) {
+                && !canTeacherAccessQuiz(existingQuiz, currentUser)) {
 
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
                     .body("Bạn không có quyền sửa Quiz này");
