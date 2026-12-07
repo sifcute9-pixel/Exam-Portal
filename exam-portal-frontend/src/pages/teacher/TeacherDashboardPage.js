@@ -4,10 +4,10 @@ import { Link } from "react-router-dom";
 import {
   FaBookOpen,
   FaClipboardList,
-  FaUsers,
   FaChartLine,
 } from "react-icons/fa";
 import DashboardLayout from "../../components/DashboardLayout";
+import DashboardClassList from "../../components/DashboardClassList";
 import "../../components/Dashboard.css";
 
 const TeacherDashboardPage = () => {
@@ -82,24 +82,7 @@ const TeacherDashboardPage = () => {
         </div>
       </section>
 
-      <section className="dashboard-section">
-        <div className="dashboard-section-heading">
-          <h3>Lớp học đang phụ trách</h3>
-          <span>Danh sách lớp giảng dạy</span>
-        </div>
-
-        <div className="dashboard-empty-state">
-          <div className="dashboard-empty-icon">
-            <FaUsers />
-          </div>
-          <h4>Chưa có dữ liệu lớp học</h4>
-          <p>
-            Hệ thống hiện chưa có chức năng tạo lớp và phân công
-            giảng viên. Khu vực này sẽ được kết nối khi hoàn thiện
-            module quản lý lớp học.
-          </p>
-        </div>
-      </section>
+      <DashboardClassList role="teacher" />
     </DashboardLayout>
   );
 };

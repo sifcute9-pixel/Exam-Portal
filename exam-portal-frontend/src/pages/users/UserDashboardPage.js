@@ -5,9 +5,9 @@ import {
   FaBookOpen,
   FaClipboardCheck,
   FaChartLine,
-  FaGraduationCap,
 } from "react-icons/fa";
 import DashboardLayout from "../../components/DashboardLayout";
+import DashboardClassList from "../../components/DashboardClassList";
 import "../../components/Dashboard.css";
 
 const UserDashboardPage = () => {
@@ -82,23 +82,7 @@ const UserDashboardPage = () => {
         </div>
       </section>
 
-      <section className="dashboard-section">
-        <div className="dashboard-section-heading">
-          <h3>Lớp học của bạn</h3>
-          <span>Danh sách lớp đã tham gia</span>
-        </div>
-
-        <div className="dashboard-empty-state">
-          <div className="dashboard-empty-icon">
-            <FaGraduationCap />
-          </div>
-          <h4>Chức năng quản lý lớp học đang được xây dựng</h4>
-          <p>
-            Khi hệ thống có chức năng tạo lớp và tham gia lớp,
-            danh sách lớp học của bạn sẽ xuất hiện tại đây.
-          </p>
-        </div>
-      </section>
+      <DashboardClassList role="student" />
     </DashboardLayout>
   );
 };
