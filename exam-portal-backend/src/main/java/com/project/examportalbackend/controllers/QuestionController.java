@@ -1,6 +1,7 @@
 
 package com.project.examportalbackend.controllers;
 
+import com.project.examportalbackend.models.ClassRoom;
 import com.project.examportalbackend.models.Question;
 import com.project.examportalbackend.models.Quiz;
 import com.project.examportalbackend.models.User;
@@ -69,6 +70,32 @@ public class QuestionController {
                 );
     }
 
+    // Kiểm tra Teacher có phụ trách lớp chứa Quiz hay không
+    private boolean isClassManager(Quiz quiz, User user) {
+        if (quiz == null
+                || quiz.getClassRoom() == null
+                || user == null) {
+            return false;
+        }
+
+        ClassRoom classRoom = quiz.getClassRoom();
+
+        // Ưu tiên giảng viên được phân công phụ trách lớp
+        if (classRoom.getTeacher() != null) {
+            return Objects.equals(
+                    classRoom.getTeacher().getUserId(),
+                    user.getUserId()
+            );
+        }
+
+        // Lớp cũ chưa có giảng viên phụ trách thì dùng người tạo lớp
+        return classRoom.getCreatedBy() != null
+                && Objects.equals(
+                        classRoom.getCreatedBy().getUserId(),
+                        user.getUserId()
+                );
+    }
+
     // Kiểm tra quyền truy cập Quiz
     private ResponseEntity<?> checkQuizAccess(
             Quiz quiz,
@@ -89,9 +116,10 @@ public class QuestionController {
             return null;
         }
 
-        // Teacher chỉ được truy cập Quiz do mình tạo
+        // Teacher được truy cập Quiz do mình tạo hoặc Quiz thuộc lớp mình phụ trách
         if (isTeacher(currentUser)) {
-            if (isQuizOwner(quiz, currentUser)) {
+            if (isQuizOwner(quiz, currentUser)
+                    || isClassManager(quiz, currentUser)) {
                 return null;
             }
 
