@@ -1,9 +1,11 @@
 
 import React, { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   FaPlus,
   FaSearch,
   FaEdit,
+  FaEye,
   FaTrash,
   FaTimes,
   FaBookOpen,
@@ -43,6 +45,8 @@ const getToken = () => {
 };
 
 const TeacherClassesPage = () => {
+  const navigate = useNavigate();
+
   const [classes, setClasses] = useState([]);
   const [searchValue, setSearchValue] = useState("");
   const [loading, setLoading] = useState(true);
@@ -346,6 +350,16 @@ const TeacherClassesPage = () => {
                 </div>
 
                 <div className="teacher-class-card-actions">
+                  <button
+                    className="teacher-class-edit"
+                    onClick={() =>
+                      navigate(`/teacherClassDetails/${item.classId}`)
+                    }
+                  >
+                    <FaEye />
+                    Xem chi tiết
+                  </button>
+
                   <button
                     className="teacher-class-edit"
                     onClick={() => openEditForm(item)}

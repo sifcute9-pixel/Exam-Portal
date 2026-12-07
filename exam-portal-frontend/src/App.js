@@ -15,6 +15,7 @@ import UserDashboardPage from "./pages/users/UserDashboardPage";
 import StudentClassesPage from "./pages/users/StudentClassesPage";
 import TeacherDashboardPage from "./pages/teacher/TeacherDashboardPage";
 import TeacherClassesPage from "./pages/teacher/TeacherClassesPage";
+import TeacherClassDetailPage from "./pages/teacher/TeacherClassDetailPage";
 import TeacherStudentsPage from "./pages/teacher/TeacherStudentsPage";
 import TeacherQuizzesPage from "./pages/teacher/TeacherQuizzesPage";
 import TeacherAddQuizPage from "./pages/teacher/TeacherAddQuizPage";
@@ -110,6 +111,7 @@ const App = () => {
         <Route path="/teacherAddQuestion/:quizId" element={<TeacherAddQuestionPage />} />
         <Route path="/teacherUpdateQuestion/:quesId" element={<TeacherUpdateQuestionPage />} />
         <Route path="/teacherClasses" element={<TeacherClassesPage />} />
+        <Route path="/teacherClassDetails/:classId" element={<TeacherClassDetailPage />} />
         <Route path="/teacherStudents" element={<TeacherStudentsPage />} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
